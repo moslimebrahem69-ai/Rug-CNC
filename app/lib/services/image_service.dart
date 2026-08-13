@@ -7,33 +7,44 @@ import '../models/image_info.dart';
 
 class ImageService {
   static Future<Map<String, dynamic>?> pickImage() async {
-    FilePickerResult? result = await FilePicker.platform.pickFiles(
-      type: FileType.image,
-      withData: true,
-    );
+    try {
+      final result = await FilePicker.platform.pickFiles(
+        type: FileType.image,
+        allowMultiple: false,
+        withData: true,
+      );
 
-    if (result == null) return null;
+      if (result == null || result.files.isEmpty) {
+        return null;
+      }
 
-    final file = result.files.first;
+      final file = result.files.first;
 
-    if (file.bytes == null) return null;
+      final Uint8List? bytes = file.bytes;
 
-    final Uint8List bytes = file.bytes!;
+      if (bytes == null || bytes.isEmpty) {
+        return null;
+      }
 
-    final img.Image? image = img.decodeImage(bytes);
+      final img.Image? image = img.decodeImage(bytes);
 
-    if (image == null) return null;
+      if (image == null) {
+        return null;
+      }
 
-    final info = ImageInfoModel(
-      name: file.name,
-      width: image.width,
-      height: image.height,
-      sizeMB: file.size / (1024 * 1024),
-    );
+      final info = ImageInfoModel(
+        name: file.name,
+        width: image.width,
+        height: image.height,
+        sizeMB: bytes.length / (1024 * 1024),
+      );
 
-    return {
-      "bytes": bytes,
-      "info": info,
-    };
+      return {
+        'bytes': bytes,
+        'info': info,
+      };
+    } catch (e) {
+      return null;
+    }
   }
 }

@@ -1,5 +1,5 @@
 
-
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
 
 import 'controllers/image_processing_controller.dart';
@@ -20,18 +20,30 @@ class _AppLayoutState extends State<AppLayout> {
   final ImageProcessingController controller =
       ImageProcessingController();
 
-  Future<void> importImage() async {
+ Future<void> importImage() async {
+  try {
     final result = await ImageService.pickImage();
 
     if (result == null) return;
 
     controller.setImage(
-      result["bytes"],
+      result["bytes"] as Uint8List,
       result["info"],
     );
 
+    if (!mounted) return;
+
     setState(() {});
+  } catch (e) {
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text("Failed to import image: $e"),
+      ),
+    );
   }
+}
 
   @override
   Widget build(BuildContext context) {
