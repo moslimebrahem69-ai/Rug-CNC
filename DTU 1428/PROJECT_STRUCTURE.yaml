@@ -1,0 +1,28 @@
+project:
+  name: RugCNC
+  version: 2.0.0
+  description: Industrial tufting CNC HMI (828D-class) + C machine runtime
+
+stack:
+  hmi: Flutter Windows
+  runtime: C machine_server TCP 127.0.0.1:9100
+  hardware: GRBL serial (Windows COM) or sim
+
+structure:
+  flutter_tufting_system/
+    lib/
+      main.dart
+      screens/hmi_shell_screen.dart
+      screens/hmi_areas.dart
+      services/machine_service.dart
+      models/machine_status.dart
+      widgets/  # softkeys, DRO, MCP, alarms, path preview
+    programs/demo_DTU.csv
+    run_hmi.ps1
+    run_machine_server.ps1
+
+  tufting_system_software/firmware/
+    src/machine_server.c
+    src/machine_runtime.c
+    src/hal_serial_win.c
+    bin/machine_server.exe
