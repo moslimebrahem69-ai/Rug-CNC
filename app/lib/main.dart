@@ -12,7 +12,7 @@ class RugCNCApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Rug CNC Studio',
+      title: 'ROVEX Studio',
       themeMode: ThemeMode.dark,
       darkTheme: ThemeData(
         useMaterial3: true,

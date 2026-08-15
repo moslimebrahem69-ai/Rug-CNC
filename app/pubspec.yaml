@@ -1,5 +1,5 @@
-name: app
-description: Rug CNC Studio
+name: rovex
+description: ROVEX - CNC Design and Image Processing Studio
 publish_to: "none"
 
 version: 1.0.0+1

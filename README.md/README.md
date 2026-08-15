@@ -1,4 +1,4 @@
-# Rug CNC Studio
+# ROVEX Studio
 
 AI Powered CNC Tufting Machine
 

@@ -20,7 +20,7 @@ class TopBar extends StatelessWidget {
       child: Row(
         children: [
           const Text(
-            "Rug CNC Studio",
+            "ROVEX Studio",
             style: TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.bold,
